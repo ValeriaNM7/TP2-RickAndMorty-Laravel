@@ -20,6 +20,7 @@
 
             @auth
                 <span>Hola, {{ Auth::user()->name }}</span>
+                <a href="{{ route('lists.index') }}">Mis listas</a>
                 <form action="{{ route('logout') }}" method="POST" style="display:inline">
                     @csrf
                     <button type="submit">Salir</button>

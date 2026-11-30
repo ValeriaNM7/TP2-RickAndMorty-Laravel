@@ -6,6 +6,7 @@ use App\Http\Controllers\CharacterController;
 use App\Http\Controllers\EpisodeController;
 use App\Http\Controllers\LocationController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\UserListController;
 
 Route::get('/', function () {
     return redirect()->route('characters.index');
@@ -55,3 +56,31 @@ Route::middleware('guest')->group(function () {
 Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
+
+
+// LISTAS PERSONALIZADAS
+
+Route::middleware('auth')->group(function () {
+
+    Route::get('/lists', [UserListController::class, 'index'])
+        ->name('lists.index');
+
+    Route::post('/lists', [UserListController::class, 'store'])
+        ->name('lists.store');
+
+    Route::get('/lists/{id}', [UserListController::class, 'show'])
+        ->name('lists.show');
+
+    Route::put('/lists/{id}', [UserListController::class, 'update'])
+        ->name('lists.update');
+
+    Route::delete('/lists/{id}', [UserListController::class, 'destroy'])
+        ->name('lists.destroy');
+
+    Route::post('/lists/{id}/items', [UserListController::class, 'addItem'])
+        ->name('lists.items.add');
+
+    Route::delete('/lists/{id}/items/{itemId}', [UserListController::class, 'removeItem'])
+        ->name('lists.items.remove');
+
+});

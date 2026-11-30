@@ -13,22 +13,25 @@
 
         <h1>Personajes de Rick and Morty</h1>
 
-        <nav class="menu">
-            <a href="{{ route('characters.index') }}">Personajes</a>
-            <a href="{{ route('episodes.index') }}">Episodios</a>
-            <a href="{{ route('locations.index') }}">Ubicaciones</a>
+<nav class="menu">
+    <a href="{{ route('characters.index') }}">Personajes</a>
+    <a href="{{ route('episodes.index') }}">Episodios</a>
+    <a href="{{ route('locations.index') }}">Ubicaciones</a>
 
-            @auth
-                <span>Hola, {{ Auth::user()->name }}</span>
-                <form action="{{ route('logout') }}" method="POST" style="display:inline">
-                    @csrf
-                    <button type="submit">Salir</button>
-                </form>
-            @else
-                <a href="{{ route('login') }}">Ingresar</a>
-                <a href="{{ route('register') }}">Registrarse</a>
-            @endauth
-        </nav>
+    @auth
+        <a href="{{ route('lists.index') }}">Mis listas</a>
+
+        <span>Hola, {{ Auth::user()->name }}</span>
+
+        <form action="{{ route('logout') }}" method="POST" style="display:inline">
+            @csrf
+            <button type="submit">Salir</button>
+        </form>
+    @else
+        <a href="{{ route('login') }}">Ingresar</a>
+        <a href="{{ route('register') }}">Registrarse</a>
+    @endauth
+</nav>
 
         @foreach ($characters as $character)
             <div class="tarjeta">

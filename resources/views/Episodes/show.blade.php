@@ -14,21 +14,22 @@
         <h1>{{ $episode->name }}</h1>
 
         <nav class="menu">
-            <a href="{{ route('characters.index') }}">Personajes</a>
-            <a href="{{ route('episodes.index') }}">Episodios</a>
-            <a href="{{ route('locations.index') }}">Ubicaciones</a>
+    <a href="{{ route('characters.index') }}">Personajes</a>
+    <a href="{{ route('episodes.index') }}">Episodios</a>
+    <a href="{{ route('locations.index') }}">Ubicaciones</a>
 
-            @auth
-                <span>Hola, {{ Auth::user()->name }}</span>
-                <form action="{{ route('logout') }}" method="POST" style="display:inline">
-                    @csrf
-                    <button type="submit">Salir</button>
-                </form>
-            @else
-                <a href="{{ route('login') }}">Ingresar</a>
-                <a href="{{ route('register') }}">Registrarse</a>
-            @endauth
-        </nav>
+    @auth
+        <a href="{{ route('lists.index') }}">Mis listas</a>
+        <span>Hola, {{ Auth::user()->name }}</span>
+        <form action="{{ route('logout') }}" method="POST" style="display:inline">
+            @csrf
+            <button type="submit">Salir</button>
+        </form>
+    @else
+        <a href="{{ route('login') }}">Ingresar</a>
+        <a href="{{ route('register') }}">Registrarse</a>
+    @endauth
+</nav>
 
         <div class="detalle">
 
@@ -36,6 +37,31 @@
 
             <p>Código: {{ $episode->episode }}</p>
             <p>Fecha de emisión: {{ $episode->air_date }}</p>
+
+            @auth
+    <h2>Agregar a una lista</h2>
+
+    @php
+        $lists = \App\Models\UserList::where('user_id', auth()->id())
+            ->where('type', 'episodes')
+            ->get();
+    @endphp
+
+    @forelse ($lists as $list)
+        <form action="{{ route('lists.items.add', $list->id) }}" method="POST">
+            @csrf
+
+            <input type="hidden" name="item_id" value="{{ $episode->id }}">
+
+            <button type="submit">
+                Agregar a {{ $list->name }}
+            </button>
+        </form>
+    @empty
+        <p>No tenés listas de episodios.</p>
+        <a href="{{ route('lists.index') }}">Crear una lista</a>
+    @endforelse
+@endauth
 
             <h2>Personajes que aparecen en este episodio</h2>
 
