@@ -127,12 +127,14 @@ autenticado.
 ## Como usarlo
 
 Requisitos: PHP 8.2 o mas nuevo (el de XAMPP sirve) con las extensiones `pdo_mysql` y `zip`
-activadas, Composer y MySQL con la base `rickandmorty` del TP01 cargada.
+activadas, Composer y MySQL.
 
 1. Abrir una terminal en la carpeta del proyecto y ejecutar `composer install`.
 2. Copiar `.env.example` y llamarlo `.env`.
 3. En `.env`, poner la contraseña de MySQL de cada uno en `DB_PASSWORD`.
 4. Ejecutar `php artisan key:generate`.
-5. Ejecutar `php artisan migrate` para crear las tablas nuevas.
+5. Crear la base: importar `database/rickandmorty.sql` en MySQL (por ejemplo desde Workbench con
+   Server > Data Import). Ese archivo ya trae las tablas del TP01 con sus datos y las tablas nuevas.
+   Si ya se tiene la base del TP01 cargada, en su lugar se puede ejecutar `php artisan migrate`.
 6. Ejecutar `php artisan serve`.
 7. Entrar a http://localhost:8000
