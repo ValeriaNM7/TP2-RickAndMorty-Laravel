@@ -95,23 +95,6 @@ autenticado.
 - Restricción de acceso a listas de otros usuarios.
 - Redirección al inicio de sesión de usuarios no autenticados.
 
-### Uso de inteligencia artificial
-
-Durante el desarrollo de las listas personalizadas utilicé ChatGPT como herramienta de apoyo para:
-
-- Orientarme en la implementación del modelo y controlador siguiendo la arquitectura MVC de Laravel.
-- Comprender el funcionamiento de las relaciones de muchos a muchos mediante Eloquent.
-- Implementar las validaciones y restricciones de acceso a las listas.
-- Resolver errores durante la configuración y ejecución del proyecto.
-- Revisar el código y realizar pruebas de funcionamiento.
-
-Decidí utilizar esta herramienta porque me permitió comprender mejor el funcionamiento de Laravel, resolver dudas durante el desarrollo y reducir posibles errores en la implementación.
-
-Incorporé manualmente los fragmentos de código sugeridos, revisando su funcionamiento y adaptándolos a la estructura existente del proyecto, procurando no modificar las funcionalidades desarrolladas por mis compañeras.
-
-También realicé pruebas en mi entorno local para verificar la creación, modificación y eliminación de listas, la incorporación de elementos, la prevención de duplicados y las restricciones de acceso entre usuarios.
-
-Considero que el uso de inteligencia artificial me permitió agilizar el desarrollo y, al mismo tiempo, adquirir conocimientos sobre el framework y las herramientas utilizadas. La utilicé como un recurso de asistencia y aprendizaje, participando activamente en la implementación y tomando las decisiones finales sobre el código incorporado.
 
 ## Como usarlo
 
