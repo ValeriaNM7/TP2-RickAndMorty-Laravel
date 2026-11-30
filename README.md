@@ -64,8 +64,54 @@ Importante:
 
 Alumno: Ignacio Oroño.
 
-(Falta completar)
+### Funcionalidades implementadas
 
+- Creación de listas personales de personajes o episodios.
+- Visualización, modificación y eliminación de listas.
+- Incorporación y eliminación de elementos.
+- Prevención de elementos duplicados dentro de una lista.
+- Navegación hacia el detalle de personajes y episodios.
+- Restricción de acceso a las listas mediante autenticación.
+- Validación de propiedad en todas las operaciones.
+
+### Implementación técnica
+
+Se utilizó el modelo UserList y el controlador
+UserListController, siguiendo la arquitectura MVC de Laravel.
+
+Las relaciones entre listas, personajes y episodios se
+gestionan mediante relaciones Eloquent de muchos a muchos.
+
+Las rutas están protegidas mediante el middleware auth.
+Cada operación verifica que la lista pertenezca al usuario
+autenticado.
+
+### Pruebas realizadas
+
+- Creación de listas de ambos tipos.
+- Incorporación y eliminación de elementos.
+- Prevención de personajes duplicados.
+- Modificación y eliminación de listas.
+- Restricción de acceso a listas de otros usuarios.
+- Redirección al inicio de sesión de usuarios no autenticados.
+
+### Uso de inteligencia artificial
+
+Durante el desarrollo de las listas personalizadas utilicé ChatGPT como herramienta de apoyo para:
+
+- Orientarme en la implementación del modelo y controlador siguiendo la arquitectura MVC de Laravel.
+- Comprender el funcionamiento de las relaciones de muchos a muchos mediante Eloquent.
+- Implementar las validaciones y restricciones de acceso a las listas.
+- Resolver errores durante la configuración y ejecución del proyecto.
+- Revisar el código y realizar pruebas de funcionamiento.
+
+Decidí utilizar esta herramienta porque me permitió comprender mejor el funcionamiento de Laravel, resolver dudas durante el desarrollo y reducir posibles errores en la implementación.
+
+Incorporé manualmente los fragmentos de código sugeridos, revisando su funcionamiento y adaptándolos a la estructura existente del proyecto, procurando no modificar las funcionalidades desarrolladas por mis compañeras.
+
+También realicé pruebas en mi entorno local para verificar la creación, modificación y eliminación de listas, la incorporación de elementos, la prevención de duplicados y las restricciones de acceso entre usuarios.
+
+Considero que el uso de inteligencia artificial me permitió agilizar el desarrollo y, al mismo tiempo, adquirir conocimientos sobre el framework y las herramientas utilizadas. La utilicé como un recurso de asistencia y aprendizaje, participando activamente en la implementación y tomando las decisiones finales sobre el código incorporado.
 
 ## Como usarlo
 

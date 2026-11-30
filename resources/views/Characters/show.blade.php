@@ -20,6 +20,7 @@
 
             @auth
                 <span>Hola, {{ Auth::user()->name }}</span>
+                <a href="{{ route('lists.index') }}">Mis listas</a>
                 <form action="{{ route('logout') }}" method="POST" style="display:inline">
                     @csrf
                     <button type="submit">Salir</button>
@@ -79,7 +80,30 @@
 
         <a href="{{ route('characters.index') }}">Volver al listado de personajes</a>
 
-    </div>
+    @auth
+    <h2>Agregar a una lista</h2>
 
+    @php
+        $lists = \App\Models\UserList::where('user_id', auth()->id())
+            ->where('type', 'characters')->get();
+    @endphp
+
+    @forelse ($lists as $list)
+        <form action="{{ route('lists.items.add', $list->id) }}" method="POST">
+            @csrf
+
+            <input type="hidden" name="item_id" value="{{ $character->id }}">
+
+            <button type="submit">
+                Agregar a {{ $list->name }}
+            </button>
+        </form>
+    @empty
+        <p>No tenés listas de personajes.</p>
+        <a href="{{ route('lists.index') }}">Crear una lista</a>
+    @endforelse
+@endauth
+
+    </div>
 </body>
 </html>
