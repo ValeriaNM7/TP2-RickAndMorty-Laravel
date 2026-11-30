@@ -11,35 +11,22 @@ y listas personalizadas para los usuarios registrados.
 
 Alumno: Valeria Moraschetti.
 
-Se trabajó sobre la estructura de Laravel, utilizando modelos, controladores, rutas y vistas Blade para organizar el funcionamiento de la aplicación y la visualización de los datos obtenidos desde la base de datos del TP1.
-Se utilizaron los modelos Character, Episode y Location para trabajar con los personajes, episodios y ubicaciones, y se organizaron las rutas y los controladores para permitir la consulta de la información desde el navegador.
+Funcionalidades implementadas
+- Desarrollo del explorador público de personajes, episodios y ubicaciones.
+- Implementación de listados y páginas de detalle.
+- Navegación entre personajes, episodios y ubicaciones relacionadas.
+- Consulta de ubicaciones de origen y actuales de los personajes.
+- Visualización de episodios asociados a cada personaje.
+- Consulta de personajes relacionados con episodios y ubicaciones.
+- Implementación de paginación en los listados.
+- Organización de la aplicación mediante modelos, controladores, rutas y vistas Blade.
 
-Desarrollo del explorador
-Se desarrolló un explorador público que permite consultar personajes, episodios y ubicaciones de Rick and Morty, utilizando la base de datos creada en el TP1.
-Se implementaron las siguientes funcionalidades:
-- Listado y detalle de personajes.
-- Listado y detalle de episodios.
-- Listado y detalle de ubicaciones.
-- Consulta de la ubicación de origen y ubicación actual de los personajes.
-- Visualización de los episodios en los que aparece cada personaje.
-- Consulta de los personajes relacionados con cada episodio y ubicación.
-- 
-Navegación entre los datos
-Se implementaron enlaces entre personajes, episodios y ubicaciones, permitiendo navegar entre los distintos elementos relacionados.
-Desde el detalle de un personaje se puede acceder a sus ubicaciones y a los episodios en los que aparece. También se puede ingresar desde un episodio a los personajes que participan en él, y desde una ubicación consultar los personajes relacionados.
-
-Paginación y visualización
-Se incorporó paginación en los listados para organizar la cantidad de registros que se muestran en pantalla y facilitar la consulta de los datos.
-Se desarrollaron las vistas correspondientes a cada sección del explorador, buscando mantener una presentación clara y permitir el acceso a los detalles de cada registro mediante enlaces.
-
-Pruebas y verificación del funcionamiento
-Se realizaron pruebas desde el navegador, ejecutando la aplicación en el entorno local, para comprobar:
-- La conexión de Laravel con la base de datos MySQL del TP1.
-- La correcta visualización de personajes, episodios y ubicaciones.
-- El acceso a las páginas de detalle.
-- La navegación entre los datos relacionados.
-- El funcionamiento de la paginación en los listados.
-Se verificó que el explorador permitiera consultar la información almacenada en la base de datos y recorrer sus relaciones correctamente.
+Pruebas de funcionamiento
+- Comprobación de la visualización de los personajes.
+- Prueba de acceso a los detalles de personajes, episodios y ubicaciones.
+- Verificación de los enlaces entre los datos relacionados.
+- Comprobación de la navegación entre las distintas páginas del explorador.
+- Prueba del funcionamiento de la paginación en los listados.
 
 
 ## Parte 2: Base de datos, registro y login
